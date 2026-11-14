@@ -59,6 +59,13 @@
             reg = <0x0 0x13ffff>;
         };
 
+        flash_controller: flash-controller@fff87000 {
+            compatible = "ti,tms570-flash-controller";
+            reg = <0xfff87000 0x400>;
+            clocks = <&clock TMS570_CLK_HCLK>;
+            status = "okay";
+        };
+
         uart0: serial@fff7e400 {
             clocks = <&clock TMS570_CLK_VCLK>;
             compatible = "ti,tms570-uart";

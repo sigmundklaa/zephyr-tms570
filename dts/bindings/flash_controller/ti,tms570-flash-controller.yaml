@@ -1,0 +1,12 @@
+description: "Flash wrapper of the TMS570"
+compatible: "ti,tms570-flash-controller"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true
+
+  clocks:
+    required: true
+    description: HCLK, the clock that the flash wait states follow.

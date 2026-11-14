@@ -1,6 +1,7 @@
 
 add_subdirectory(timer)
 add_subdirectory(interrupt_controller)
+add_subdirectory(flash)
 
 add_subdirectory_ifdef(CONFIG_CLOCK_CONTROL clock_control)
 add_subdirectory_ifdef(CONFIG_SERIAL serial)

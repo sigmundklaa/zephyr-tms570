@@ -1,0 +1,15 @@
+
+config FLASH_TMS570
+    bool
+    default y
+    depends on DT_HAS_TI_TMS570_FLASH_CONTROLLER_ENABLED
+    help
+      Sets the flash wait states for the HCLK frequency of the devicetree.
+
+config FLASH_TMS570_INIT_PRIORITY
+    int "TMS570 flash controller init priority"
+    default 0
+    depends on FLASH_TMS570
+    help
+      Must be lower than CLOCK_CONTROL_INIT_PRIORITY, as the wait states
+      must be set before the clocks switch to the PLL.
