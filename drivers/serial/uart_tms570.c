@@ -431,6 +431,7 @@ static void async_rx_timeout(struct k_work *work)
         status = dma_get_status(data->dma_rx.dma_dev, data->dma_rx.channel, &dma_stat);
         if (status != 0) {
                 LOG_ERR("unable to get dma status: %i", status);
+                irq_unlock(irq_key);
                 return;
         }
 
