@@ -374,7 +374,7 @@ static int uart_tms570_rx_disable(const struct device *dev)
         };
         async_event(dev, &evt);
 
-        if (data->dma_rx.next_buf == NULL) {
+        if (data->dma_rx.next_buf != NULL) {
                 evt = (struct uart_event){
                         .type = UART_RX_BUF_RELEASED,
                         .data.rx_buf.buf = data->dma_rx.next_buf,
